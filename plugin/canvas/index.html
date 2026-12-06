@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Scholar Canvas</title>
+  <link rel="stylesheet" href="./shell.css">
+  <link rel="stylesheet" href="./viewers.css">
+  <script type="module" src="./shell.js"></script>
+</head>
+<body>
+  <header id="toolbar" aria-label="文档工具栏">
+    <div id="document-label">
+      <h1 id="filename">文档画布</h1>
+      <button id="versions-button" class="pill" aria-expanded="false" aria-controls="versions" hidden>第 1 版</button>
+    </div>
+    <div class="utilities">
+      <button id="markup-toggle" class="pill" type="button" aria-pressed="false" aria-controls="markup-tools" disabled><span>标注</span></button>
+      <button id="external" aria-label="打开本地文件" title="打开本地文件" disabled></button>
+      <button id="close" aria-label="关闭分栏" title="关闭分栏"></button>
+    </div>
+  </header>
+  <div id="versions" class="glass popover" hidden></div>
+  <div id="markup-tools" class="glass" role="group" aria-label="标注工具" hidden>
+    <button id="box-tool" class="pill" aria-pressed="true"><span>画框</span></button>
+    <button id="ink-tool" class="pill" aria-pressed="false"><span>圈画</span></button>
+    <button id="clear-tool" class="pill" disabled><span>清除</span></button>
+  </div>
+  <p id="status" role="status" aria-live="polite" hidden></p>
+  <main id="paper-space" aria-label="文档页面" tabindex="-1">
+    <div id="viewer"></div>
+  </main>
+  <div id="view-controls" class="glass" role="group" aria-label="页码与缩放" hidden>
+    <div id="pages" class="group" hidden>
+      <button id="previous" aria-label="上一页" title="上一页"></button>
+      <output id="page-label"></output>
+      <button id="next" aria-label="下一页" title="下一页"></button>
+    </div>
+    <div id="zoom" class="group" hidden>
+      <button id="smaller" aria-label="缩小" title="缩小"></button>
+      <button id="zoom-level" aria-label="恢复原始缩放" title="恢复原始缩放">100%</button>
+      <button id="larger" aria-label="放大" title="放大"></button>
+    </div>
+  </div>
+  <div id="selection" aria-hidden="true" hidden></div>
+  <form id="edit" class="glass popover" aria-label="局部修改" hidden>
+    <label id="edit-location" for="instruction"></label>
+    <textarea id="instruction" rows="2" aria-label="局部修改指令" placeholder="直接说话或输入这里的修改要求..." maxlength="1200" autocomplete="off"></textarea>
+    <div class="edit-actions">
+      <button id="intent-brief" class="pill" type="button">精简</button>
+      <button id="intent-polish" class="pill" type="button">润色</button>
+      <button id="cancel-edit" type="button" aria-label="取消并清除标注" title="取消并清除标注"></button>
+      <button id="send" type="button" aria-label="提交修改" title="提交修改" disabled></button>
+    </div>
+  </form>
+  <aside id="review" class="glass popover" aria-labelledby="review-scope" hidden>
+    <p id="review-scope" tabindex="-1"></p>
+    <p id="review-warning" hidden></p>
+    <div id="review-body"></div>
+    <div class="review-actions">
+      <button id="review-tune" type="button">重新微调</button>
+      <button id="review-cancel" type="button">放弃</button>
+      <button id="review-commit" type="button">确认替换</button>
+    </div>
+  </aside>
+  <aside id="note" class="glass popover" aria-label="审稿建议" hidden>
+    <div><strong>审稿建议</strong><button id="close-note" aria-label="关闭审稿建议" title="关闭审稿建议"></button></div>
+    <p id="note-text"></p>
+  </aside>
+</body>
+</html>

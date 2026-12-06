@@ -1,0 +1,41 @@
+{
+  "name": "dsh-scholar-mode",
+  "version": "1.9.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "学者极简办公模式",
+  "engines": { "dsh": "0.2.3-alpha.4" },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "host.js", "model-settings-host.js", "library-host.js", "office-tools.js", "client.js", "build-client.mjs", "cordis.patch.yml", "icon.svg",
+    "src", "rag/*.py", "rag/bootstrap.cjs", "rag/requirements.txt", "rag/README.md", "locale", "skills", "prompts", "README.md",
+    "LICENSE-AGPL-3.0", "THIRD_PARTY_LICENSES.md",
+    "studio-host.js", "studio-search.js", "studio-brief.js", "studio-timeline.js", "studio-topics.js", "studio-sessions.js", "studio",
+    "scripts/*.py", "templates", "canvas-host.js", "canvas"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-deliverables",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

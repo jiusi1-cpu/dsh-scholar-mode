@@ -1,0 +1,15 @@
+{
+  "page": { "top": 2.54, "bottom": 2.54, "left": 2.65, "right": 2.65, "header": 1.25, "footer": 1.25 },
+  "fonts": {
+    "body": [["宋体", "SimSun"], ["Songti SC"], ["Noto Serif SC", "Noto Serif CJK SC"]],
+    "heading": [["黑体", "SimHei"], ["Heiti SC"], ["Noto Sans SC", "Noto Sans CJK SC"]],
+    "latin": [["Times New Roman"], ["Liberation Serif"], ["Noto Serif"]]
+  },
+  "bodySize": 12,
+  "lineSpacing": 1.5,
+  "headingSizes": [14, 13, 12],
+  "titleSize": 18,
+  "tableWidths": [37, 37, 26],
+  "tableHeaderColor": "E8EFF5",
+  "tableBorderColor": "C9D3DD"
+}

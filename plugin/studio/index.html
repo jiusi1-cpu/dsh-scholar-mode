@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>我的知识星图 · 学者资料大脑</title>
+  <link rel="stylesheet" href="/graph-studio/studio.css">
+  <script defer src="/graph-studio/force-graph.min.js"></script>
+  <script defer src="/graph-studio/nebula.js"></script>
+  <script type="module" src="/graph-studio/studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back-arrow" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><path d="m7 16 4-9m2 0 4 9m-8 2h6"/><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5c0 5.6 3.9 9.5 9.5 9.5-5.6 0-9.5 3.9-9.5 9.5 0-5.6-3.9-9.5-9.5-9.5 5.6 0 9.5-3.9 9.5-9.5Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="6.5" y="10.5" width="11" height="9" rx="2"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5M12 14v2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.1"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></symbol>
+    <symbol id="reset-view" viewBox="0 0 24 24"><path d="M5.1 9.8A7.5 7.5 0 1 1 5 15m0-10v5h5"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M9 5H5v4m10-4h4v4m-4 10h4v-4M9 19H5v-4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M19.8 15.5a8.5 8.5 0 0 1-11.3-11.3 8.6 8.6 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="panel" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14 5v14"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14m-10 0V4h6v3m-8 0 1 13h8l1-13m-6 4v5m3-5v5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5m-5 4h5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.6" ry="8"/><path d="M4 12h16"/></symbol>
+    <symbol id="outline" viewBox="0 0 24 24"><path d="M9 6h10M9 12h10M9 18h10M5 6h.01M5 12h.01M5 18h.01"/></symbol>
+    <symbol id="books" viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3-1 3 13-3 1z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 5V4H6a2 2 0 0 0-2 2v9h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  </svg>
+  <main class="workspace" id="workspace">
+    <section class="star-map" aria-labelledby="map-title">
+      <div id="plot" class="plot" role="img" aria-label="知识关系网，可通过上方搜索定位节点"></div>
+      <header class="map-toolbar">
+        <div class="map-identity glass">
+          <button type="button" id="back" class="back-button" title="返回我的资料库" aria-label="返回资料库" hidden><svg><use href="#back-arrow"/></svg><span>返回</span></button>
+          <h1 id="map-title">知识星图</h1><span id="totals" aria-live="polite">正在读取…</span>
+        </div>
+        <div class="map-actions">
+          <div class="search-wrap">
+            <form id="search-form" class="search glass" role="search">
+              <svg><use href="#search"/></svg><input id="node-query" type="search" maxlength="100" aria-label="搜索星图中的概念、主题或文献" placeholder="搜索星图中的概念、主题或文献" autocomplete="off">
+            </form>
+            <div id="node-results" class="search-results popover glass" hidden></div>
+          </div>
+          <div class="filter-wrap">
+            <button type="button" id="filter-toggle" class="icon-button glass" title="筛选知识分类" aria-label="筛选知识分类" aria-expanded="false" aria-controls="filter-menu"><svg><use href="#filter"/></svg><span id="filter-count" hidden></span></button>
+            <div id="filter-menu" class="filter-menu popover glass" hidden>
+              <div id="filters" class="filters" role="group" aria-label="按知识分类筛选"></div>
+              <button type="button" id="demo-clear" class="demo-clear" hidden><svg><use href="#trash"/></svg>清空演示资料</button>
+            </div>
+          </div>
+          <button type="button" id="reopen" class="icon-button glass" aria-label="展开助手" title="展开助手" hidden><svg><use href="#panel"/></svg></button>
+        </div>
+      </header>
+      <div id="empty" class="empty glass" hidden role="status">
+        <span class="empty-mark"><svg><use href="#network"/></svg></span>
+        <h2 id="empty-title">星图正在准备</h2>
+        <p id="empty-text">正在读取资料库。</p>
+        <button id="return-guide" type="button" class="small-button" hidden>返回资料库</button>
+      </div>
+      <div class="view-tools glass" role="group" aria-label="星图视角">
+        <button type="button" id="center-focus" class="icon-button" title="居中聚焦" aria-label="居中聚焦"><svg><use href="#center"/></svg></button>
+        <button type="button" id="reset" class="icon-button" title="星系重置" aria-label="星系重置"><svg><use href="#reset-view"/></svg></button>
+        <button type="button" id="fit-view" class="icon-button" title="适配全景" aria-label="适配全景"><svg><use href="#fit"/></svg></button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button type="button" id="theme" class="icon-button" title="切换到浅色" aria-label="切换到浅色"><svg><use href="#sun"/></svg></button>
+      </div>
+      <aside id="details" class="details glass" aria-label="知识点详情" hidden></aside>
+      <dialog id="demo-confirm" class="confirm glass" aria-labelledby="demo-confirm-title">
+        <h2 id="demo-confirm-title">清空演示资料？</h2>
+        <p>将移除这批模拟原件和演示星图。您的资料和研读对话会保留。</p>
+        <p id="demo-error" role="alert" hidden></p>
+        <form method="dialog" class="confirm-actions"><button id="demo-cancel" value="cancel" type="submit" class="small-button" autofocus>取消</button><button id="demo-erase" type="button" class="small-button danger">清空演示资料</button></form>
+      </dialog>
+    </section>
+    <aside class="assistant" id="assistant" aria-label="研读与汇报助手">
+      <header class="assistant-header">
+        <div class="history-wrap">
+          <button type="button" id="history-toggle" class="history-toggle glass" aria-label="选择研读对话" aria-controls="history-menu" aria-expanded="false"><span id="history-title">新研读对话</span><svg><use href="#chevron"/></svg></button>
+          <div id="history-menu" class="history-menu popover glass" aria-label="历史研读对话" hidden></div>
+        </div>
+        <button type="button" id="new-conversation" class="icon-button glass" title="新建研读对话" aria-label="新建研读对话"><svg><use href="#plus"/></svg></button>
+        <button type="button" id="collapse" class="icon-button glass" aria-label="折叠面板" title="折叠面板"><svg><use href="#minus"/></svg></button>
+      </header>
+      <dialog id="history-confirm" class="confirm glass" aria-labelledby="history-confirm-title">
+        <h2 id="history-confirm-title">删除这段研读对话？</h2><p id="history-delete-title"></p>
+        <form method="dialog" class="confirm-actions"><button value="cancel" class="small-button" autofocus>取消</button><button id="history-delete" type="button" class="small-button danger">删除对话</button></form>
+      </dialog>
+      <div class="transcript" id="transcript" role="log" aria-label="研读对话" aria-live="polite" aria-atomic="false">
+        <div id="starter" class="starter">
+          <span class="starter-icon"><svg><use href="#spark"/></svg></span>
+          <h3>想从星图里聊点什么？</h3>
+          <div class="presets">
+            <button type="button"><svg aria-hidden="true"><use href="#network"/></svg><span>梳理我关于公共文化 / 文旅的核心观点</span></button>
+            <button type="button"><svg aria-hidden="true"><use href="#outline"/></svg><span>按当前主题，帮我列 3 点汇报提纲</span></button>
+            <button type="button" data-preset="web"><svg aria-hidden="true"><use href="#globe"/></svg><span>联网核查我的旧稿数据有没有过时</span></button>
+          </div>
+        </div>
+      </div>
+      <form class="composer glass" id="composer">
+        <div id="focus-label" class="focus-label" hidden>
+          <svg aria-hidden="true"><use href="#spark"/></svg><span class="focus-prefix">聚焦：</span><span id="focus-name" aria-live="polite"></span>
+          <button id="clear-focus" type="button" class="icon-button" aria-label="取消聚焦" title="取消聚焦"><svg><use href="#close"/></svg></button>
+        </div>
+        <textarea id="question" rows="2" maxlength="2400" aria-label="研读问题" placeholder="向助手提问，或请它整理汇报要点…"></textarea>
+        <div class="compose-row"><div class="switches">
+          <label class="switch"><input id="use-library" type="checkbox" role="switch" checked><span class="track" aria-hidden="true"></span>基于星图资料</label>
+          <label class="switch" title="网页搜索服务只会收到提炼后的关键词"><input id="use-web" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span>联网搜索</label>
+        </div><button type="submit" id="send" class="send" title="发送问题" aria-label="发送问题"><svg><use href="#arrow"/></svg></button></div>
+      </form>
+      <p class="read-only" title="仅供查阅与整理，原件和索引不改动"><svg><use href="#lock"/></svg>只读不改原件</p>
+    </aside>
+  </main>
+</body>
+</html>

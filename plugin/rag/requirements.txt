@@ -1,0 +1,10 @@
+lightrag-hku[api]==1.5.8
+fastembed==0.9.1
+rapidocr-pdf==0.4.0
+rapidocr==2.1.0
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+portalocker==4.4.2
+olefile==0.47
+pywin32==311 ; sys_platform == "win32"

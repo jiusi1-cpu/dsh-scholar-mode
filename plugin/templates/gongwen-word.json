@@ -1,0 +1,16 @@
+{
+  "page": { "top": 3.7, "bottom": 3.5, "left": 2.8, "right": 2.6, "header": 1.5, "footer": 2.15 },
+  "fonts": {
+    "title": [["方正小标宋简体", "FZXiaoBiaoSong-B05S", "FZXiaoBiaoSong"], ["宋体", "SimSun"], ["Songti SC"], ["Noto Serif SC", "Noto Serif CJK SC"]],
+    "body": [["仿宋_GB2312", "FangSong_GB2312"], ["仿宋", "FangSong"], ["STFangsong"], ["Noto Serif SC", "Noto Serif CJK SC"]],
+    "heading": [["黑体", "SimHei"], ["Heiti SC"], ["Noto Sans SC", "Noto Sans CJK SC"]],
+    "second": [["楷体_GB2312", "KaiTi_GB2312"], ["楷体", "KaiTi"], ["Kaiti SC"], ["Noto Serif SC", "Noto Serif CJK SC"]],
+    "footer": [["宋体", "SimSun"], ["Songti SC"], ["Noto Serif SC", "Noto Serif CJK SC"]],
+    "latin": [["Times New Roman"], ["Liberation Serif"], ["Noto Serif"]]
+  },
+  "titleSize": 22,
+  "bodySize": 16,
+  "lineHeight": 28,
+  "footerSize": 14,
+  "redHeadColor": "B5212E"
+}

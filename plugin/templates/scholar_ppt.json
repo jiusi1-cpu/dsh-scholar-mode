@@ -1,0 +1,21 @@
+{
+  "colors": {
+    "navy": "0F2C59",
+    "blue": "2B5B84",
+    "amber": "C89B3C",
+    "paper": "F8F9FB",
+    "ink": "1F2937",
+    "muted": "6B7280",
+    "white": "FFFFFF",
+    "ice": "EAF1F7",
+    "line": "DCE5EE",
+    "night": "163861",
+    "on_dark": "D6E4F3",
+    "alert": "9B2C32"
+  },
+  "fonts": {
+    "Windows": ["Microsoft YaHei", "Noto Sans SC", "SimHei"],
+    "Darwin": ["PingFang SC", "Noto Sans CJK SC"],
+    "Linux": ["Noto Sans CJK SC", "Noto Sans SC"]
+  }
+}
